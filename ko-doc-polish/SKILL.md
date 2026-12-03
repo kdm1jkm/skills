@@ -1,6 +1,6 @@
 ---
 name: ko-doc-polish
-description: Polish Korean technical documents, design notes, summary notes, and reports by improving prose resolution and physical Markdown structure while keeping the underlying concepts and logic intact. Use when refining existing Korean drafts (removing LLM-style metaphors, mechanical middle-dot lists, vague qualifiers, empty slogans, and bloated formatting) or drafting new Korean technical documents cleanly, and when deciding whether formal report layout rules apply.
+description: Polish Korean technical documents, design notes, summary notes, and reports by improving prose resolution and physical Markdown structure while keeping the underlying concepts and logic intact. Use when refining existing Korean drafts (removing LLM-style metaphors, mechanical middle-dot lists, vague qualifiers, empty slogans, explanatory prose in non-explanatory slots, and bloated formatting) or drafting new Korean technical documents cleanly, and when deciding whether formal report layout rules apply.
 ---
 
 # 한국어 기술 문서 퇴고
@@ -23,8 +23,7 @@ description: Polish Korean technical documents, design notes, summary notes, and
 
 ### 보고서 추가 규격
 
-- **YAML front matter 분리**: 문서 제목(`title`)은 본문 최상단 `#` 헤딩 대신 YAML front matter에 두고, 저자(`author`)도 front matter에 배치한다. 부제(`subtitle`)는 꼭 필요할 때만 넣는다.
-- **번호 헤딩과 레벨의 1:1 일치**: 본문의 모든 헤딩 앞에 `1`, `1.1`, `1.1.1` 형식의 번호 접두사를 붙이고, 번호 세그먼트 개수와 `#` 개수를 1:1로 맞춘다(`1`은 `#`, `1.1`은 `##`, `1.1.1`은 `###`).
+본문의 모든 헤딩 앞에 `1`, `1.1`, `1.1.1` 형식의 번호 접두사를 붙이고, 번호 세그먼트 개수와 `#` 개수를 1:1로 맞춘다(`1`은 `#`, `1.1`은 `##`, `1.1.1`은 `###`).
 
 ## 문장 해상도 원칙
 
@@ -52,12 +51,16 @@ description: Polish Korean technical documents, design notes, summary notes, and
 - `"~에 실질적인 도움이 될 것이다"` 같은 근거 없는 추정 어미는 원문이 설명하는 실제 동작과 의도 범위에 맞춰 적는다.
 - 외국어 출처 개념을 한국어로 풀어 쓸 때 중요한 전문 용어는 원어를 병기한다.
 
+### 5. 자리 역할에 맞는 문형과 어조
+
+문서의 모든 문구는 자신이 놓인 자리의 역할에 맞게 쓴다. 설명문 본문에서는 문서 성격에 맞는 설명 말투로 서술하되, 설명하는 곳이 아닌 자리에서는 `~합니다` 같은 서술형 설명 문장을 쓰지 않는다. 제목, 부제를 비롯한 모든 요소가 각 자리에 맞는 형태와 밀도를 유지하도록 다듬는다.
+
 ## 물리적 구조와 마크다운 정돈
 
-- **계층화와 추상화 레벨 일관성**: 문서 목적에 맞춰 추상화 레벨의 상한과 하한을 지킨다. 전개 방향(탑다운이면 상위 개념에서 하위 구현으로, 바텀업이면 그 반대로)에 따라 절 깊이가 내려갈수록 추상화 레벨을 일관되게 이동하며, 같은 깊이의 절은 다른 장에 있더라도 비슷한 추상화 수준을 맞춘다. 단, 원문의 논리 전개를 뜯어고치거나 없는 도출 근거를 새로 끼워 넣지 않는다.
+- **계층화와 추상화 레벨 일관성**: 문서 목적에 맞춰 추상화 레벨의 상한과 하한을 지킨다. 전개 방향(탑다운이면 상위 개념에서 하위 구현으로, 바텀업이면 그 반대로)에 따라 절 깊이가 내려갈수록 추상화 레벨을 일관되게 이동하며, 같은 깊이의 절은 다른 장에 있더라도 비슷한 추상화 수준을 맞춘다. 단, 원문의 논리 전개를 임의로 재구성하거나 없는 도출 근거를 새로 추가하지 않는다.
 - **중복 병합과 단일 원본 유지**: 같은 사실이나 설명이 여러 곳에 중복되어 있으면 가장 정보가 풍부한 한 곳으로 합친다.
 - **표와 불릿 목록의 역할 분리**: 문장 수준의 긴 설명이 들어가는 셀은 표 대신 불릿 목록으로 바꾼다. 표에 `번호`, `No.`, `#` 같은 독립 순번 열을 넣지 않고 행 순서로 드러내며, 셀 안의 HTML 줄바꿈(`<br>`) 대신 문장 구분으로 쓴다. 순서가 중요할 때만 번호 목록을 쓴다.
-- **불릿과 메타데이터 다이어트**: 긴 불릿 항목 앞뒤에 우선순위, 범위, 유형 라벨을 인라인으로 길게 달지 않는다. 대괄호(`[...]`) 메타데이터 표기를 피하고, 짧은 인접 라벨은 합치며 필요 시 굵은 소제목(bold pseudo-header)으로 묶는다. 불릿 중첩은 원문 구조상 꼭 필요하지 않으면 2단계 이내로 제한한다.
+- **불릿과 메타데이터 간소화**: 긴 불릿 항목 앞뒤에 우선순위, 범위, 유형 라벨을 인라인으로 길게 달지 않는다. 대괄호(`[...]`) 메타데이터 표기를 피하고, 짧은 인접 라벨은 합치며 필요 시 굵은 소제목(bold pseudo-header)으로 묶는다. 불릿 중첩은 원문 구조상 꼭 필요하지 않으면 2단계 이내로 제한한다.
 - **기술 표기 정밀화**: 수식은 수학 표기(`$...$`)로 적는다. 인라인 코드는 실제 코드, 파일 경로, 명령어, 식별자(`#`이나 배열 첨자가 붙은 토큰 포함)에만 쓴다. 펜스 코드 블록은 실제 코드나 명령어에만 언어 태그와 함께 쓰고, 일반 설명이나 절차는 산문, 목록, 표, 수식으로 적는다. 범위를 표기할 때는 마크다운 취소선(`~...~`, `~~...~~`)과 겹치는 물결표(`~`)를 쓰지 않고, 하이픈(`-`), 엔대시(`–`), 또는 `부터`/`까지` 같은 조사로 풀어 쓴다.
 
 ## 작업 절차
@@ -72,5 +75,6 @@ description: Polish Korean technical documents, design notes, summary notes, and
 
 - 원문의 핵심 개념이나 논리가 바뀌거나 없는 사실이 추가되지 않았는가?
 - 가운데점(`·`) 기계적 나열, 4대 저해상도 비유, 만능 한자어(`수행`, `이루어지`, `제공`, `구축`) 남용, 빈 슬로건이 남아 있지 않은가?
+- 설명 자리가 아닌 곳에 서술형 설명 말투가 남아 있지 않은가?
 - 표 셀의 장문화, `<br>`, 순번 열, 불릿 앞뒤 대괄호 메타데이터, 범위 표기의 `~` 사용이 정리되었는가?
-- 보고서로 판별된 경우에만 YAML front matter와 `1`, `1.1` 번호 헤딩이 적용되었는가?
+- 보고서로 판별된 경우에만 `1`, `1.1` 번호 헤딩이 적용되었는가?
