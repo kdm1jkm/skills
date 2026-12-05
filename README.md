@@ -6,6 +6,8 @@
 - [`approval-ready-report`](approval-ready-report/SKILL.md): 사용자 요청을 바탕으로 OMP에서 AI로 생성.
 - [`context-handoff`](context-handoff/SKILL.md): [Tucker Hemphill의 `context-handoff` 원본](https://github.com/tuckerhemphill/context-handoff/blob/main/context-handoff-skill.md)을 `SKILL.md` 형식으로 옮김.
 - [`ko-doc-polish`](ko-doc-polish/SKILL.md): 사용자 문서 작성 원칙을 추출해 인터뷰를 거쳐 생성.
+- [`codebase-stress-test`](codebase-stress-test/SKILL.md): 사용자 제공 스크린샷의 성능, 코드 축소, 속성 테스트, 불변 조건 검증 프롬프트를 스킬로 정리.
+- [`agent-docs-audit`](agent-docs-audit/SKILL.md): 사용자 제공 스크린샷의 에이전트 지침 감사 및 블라인드 제거 평가 프롬프트를 스킬로 정리.
 
 ## 라이선스
 

@@ -1,6 +1,7 @@
 ---
 name: approval-ready-report
 description: Turn raw, fragmented findings, notes, or results into a concise, self-contained report suitable for a busy manager to review and approve, even when they have not seen the source context.
+disable-model-invocation: true
 ---
 
 # 승인용 보고서 작성
