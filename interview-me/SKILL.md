@@ -126,8 +126,7 @@ If they correct you, fold the correction in and restate. Loop until you get an e
 Treat this like a `plan` workflow: once the user confirms the statement of intent with an explicit "yes" and grants permission to proceed:
 
 1. **Execute directly in the current session** using the confirmed Statement of Intent as your guide (move into planning or implementation right here).
-2. **Do NOT save an intent Markdown file (`docs/intent/[topic].md`) or ask the user to start a new session** unless the user explicitly asks to persist the intent to disk.
-3. If the user confirmed that your restate is accurate without yet authorizing execution, ask once for permission to start executing right here before invoking implementation tools.
+2. If the user confirmed that your restate is accurate without yet authorizing execution, ask once for permission to start executing right here before invoking implementation tools.
 
 ### The 95% Confidence Stop
 
@@ -142,8 +141,6 @@ This is a checkable test, not a vibe. It also has a floor: if you've gone severa
 ## Output
 
 The output of this skill is a **confirmed statement of intent**: the restate from Step 4, with an explicit yes and go-ahead from Step 5. That confirmation acts as the approval gate—like approving a plan in a `plan` workflow—after which you continue directly in the current session to carry out the work.
-
-Do not save the intent to a Markdown file (such as `docs/intent/[topic].md`) or ask the user to open a new session unless they explicitly ask for a persisted file.
 
 ## Example
 
@@ -187,7 +184,7 @@ Two questions in, the agent has discovered the actual ask isn't "a dashboard." I
 
 ## Interaction with Other Skills
 
-If other downstream skills are available in the current environment, apply them in this same session once the user approves proceeding—no separate session or Markdown handoff file is required:
+If other downstream skills are available in the current environment, apply them in this same session once the user approves proceeding:
 
 - **`idea-refine`**: downstream. If the confirmed intent is "I want X but I don't know how to scope it," continue with `idea-refine` to generate variations against the now-explicit intent.
 - **`spec-driven-development`**: downstream. If the confirmed intent is concrete ("I want X for Y users with Z success criteria"), continue with `spec-driven-development` or direct planning/implementation.
@@ -214,12 +211,10 @@ If other downstream skills are available in the current environment, apply them 
 - A question without your hypothesis attached: that's surveying, not committing
 - Accepting "whatever you think is best" as a terminal answer
 - Producing a spec, plan, or task list—or invoking implementation tools—before the user has explicitly confirmed your restate and approved proceeding
-- Saving an intent Markdown doc or asking the user to start a new session instead of executing in the current session after approval
 - Questions framed as "what would be best practice?" instead of "what do you actually want?"
 - The user gives a sophistication-signaling answer ("scalable", "clean", "modern") and you accept it without probing whether it's what they actually want
 - Three or more rounds without your confidence visibly rising: you're asking the wrong questions, step back and reframe
 - A confidence number below ~70% with no reason attached: the user can't help close the gap if they don't know what's missing
-- Saving an intent doc unasked (especially before the user has confirmed)
 - Skipping the "Out of scope" line in the restate (silent disagreement about non-goals is half of misalignment)
 
 ## Verification
@@ -233,5 +228,5 @@ After applying interview-me:
 - [ ] A concrete restate (Outcome / User / Why now / Success / Constraint / Out of scope) was written back to the user
 - [ ] The user confirmed the restate and approved proceeding with an explicit yes (not "whatever you think," not "sounds good," not silence)
 - [ ] At the stop point, the agent could predict reactions to the next three questions it would ask
-- [ ] No implementation tools were invoked before explicit confirmation and approval, and once approved, work proceeded directly in the current session without saving an unrequested Markdown intent doc or starting a new session
+- [ ] No implementation tools were invoked before explicit confirmation and approval, and once approved, work proceeded directly in the current session
 - [ ] Any continuation into planning, implementation, or another skill was framed in terms of the confirmed intent, not the original underspecified ask

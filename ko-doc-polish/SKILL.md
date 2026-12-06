@@ -1,6 +1,6 @@
 ---
 name: ko-doc-polish
-description: Polish Korean technical documents, design notes, summary notes, and reports by improving prose resolution and physical Markdown structure while keeping the underlying concepts and logic intact. Use when refining existing Korean drafts (removing LLM-style metaphors, mechanical middle-dot lists, vague qualifiers, empty slogans, explanatory prose in non-explanatory slots, and bloated formatting) or drafting new Korean technical documents cleanly, and when deciding whether formal report layout rules apply.
+description: Polish Korean technical documents, design notes, summary notes, and reports by improving prose resolution and physical Markdown structure while keeping the underlying concepts and logic intact. Use when refining existing Korean drafts or drafting new Korean technical documents, and when deciding whether formal report layout rules apply.
 ---
 
 # 한국어 기술 문서 퇴고
