@@ -12,6 +12,7 @@
 - [`4x4`](4x4/SKILL.md): [David Ondrej의 `4x4`](https://github.com/davidondrej/skills/tree/e2c20d31306f31f454d28a9d471924fa4fd9cfe4/skills/4x4)를 포함. 자동 호출을 막도록 frontmatter에 `disable-model-invocation: true`만 추가.
 - [`better-prompt`](better-prompt/SKILL.md): [David Ondrej의 `better-prompt`](https://github.com/davidondrej/skills/tree/e2c20d31306f31f454d28a9d471924fa4fd9cfe4/skills/better-prompt)을 수정 없이 포함.
 - [`decisions`](decisions/SKILL.md): [David Ondrej의 `decisions`](https://github.com/davidondrej/skills/tree/e2c20d31306f31f454d28a9d471924fa4fd9cfe4/skills/decisions)을 수정 없이 포함.
+- [`pick-issue`](pick-issue/SKILL.md): 사용자 요청을 `better-prompt`로 다듬은 뒤 AI로 생성.
 
 ## 라이선스
 
