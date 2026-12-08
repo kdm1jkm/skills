@@ -1,11 +1,17 @@
 ---
 name: ko-doc-polish
-description: Polish Korean technical documents, design notes, summary notes, and reports by improving prose resolution and physical Markdown structure while keeping the underlying concepts and logic intact. Use when refining existing Korean drafts or drafting new Korean technical documents, and when deciding whether formal report layout rules apply.
+description: Polish Korean technical documents, design notes, summary notes, reports, and the agent's own Korean replies by improving prose resolution and physical Markdown structure while keeping the underlying concepts and logic intact. Use when refining existing Korean drafts, drafting new Korean technical documents, or rewriting your own previous Korean reply, and when deciding whether formal report layout rules apply. When invoked without a named target, polish your own most recent reply rather than the most recently edited file.
 ---
 
 # 한국어 기술 문서 퇴고
 
 글이 설명하려는 핵심 개념과 논리는 그대로 유지한 채, 문장의 해상도와 마크다운의 물리적 구조만 다듬는다. 기존 초안을 교정하는 작업이 중심이며, 새 기술 문서나 설계 노트, 정리 글을 처음 작성할 때도 같은 기준을 적용한다.
+
+## 퇴고 대상 결정
+
+- **사용자가 대상을 지정한 경우**: 지정된 파일, 텍스트, 범위만 다듬는다.
+- **대상 지정 없이 호출된 경우**: 대화에서 자신이 직전에 쓴 응답을 다듬어 다시 제시한다. 최근에 작성하거나 수정한 문서 파일을 기본 대상으로 간주하지 않는다. 그 응답이 소개하거나 요약한 파일은 사용자가 지목할 때만 수정한다.
+- **자신의 전달 문장**: 다듬은 결과를 전달하는 응답 문장에도 이 문서의 문장 해상도 원칙을 적용한다.
 
 ## 기본 철학
 
@@ -65,14 +71,15 @@ description: Polish Korean technical documents, design notes, summary notes, and
 
 ## 작업 절차
 
-1. 입력 글의 핵심 개념과 논리 구조를 파악하고, 보고서 규격 적용 여부를 판별한다(모호할 때만 결정적 질문 하나를 먼저 묻는다).
+1. 위 기준으로 퇴고 대상을 정한 뒤, 대상 글의 핵심 개념과 논리 구조를 파악하고 보고서 규격 적용 여부를 판별한다(모호할 때만 결정적 질문 하나를 먼저 묻는다).
 2. 원문의 개념과 논리를 유지한 채 문장 해상도 규칙과 물리적 구조 규칙을 적용해 고쳐 쓴다.
-3. 장황한 비평이나 체크리스트 보고를 늘어놓지 않고 다듬어진 결과 본문(파일 경로가 주어지면 직접 수정한 파일)을 바로 제시한다. 원문에 근거가 비어 있어 채울 수 없는 모호한 표현만 짧게 짚는다.
+3. 장황한 비평이나 체크리스트 보고를 늘어놓지 않고 다듬어진 결과 본문(파일 경로가 주어지면 직접 수정한 파일, 대상 지정이 없으면 다시 쓴 직전 응답)을 바로 제시한다. 원문에 근거가 비어 있어 채울 수 없는 모호한 표현만 짧게 짚는다.
 
 ## 최종 확인
 
 결과를 내놓기 전에 아래 항목을 점검한다.
 
+- 대상 지정이 없을 때 최근 문서 파일이 아니라 자신의 직전 응답을 다듬었는가?
 - 원문의 핵심 개념이나 논리가 바뀌거나 없는 사실이 추가되지 않았는가?
 - 가운데점(`·`) 기계적 나열, 4대 저해상도 비유, 만능 한자어(`수행`, `이루어지`, `제공`, `구축`) 남용, 빈 슬로건이 남아 있지 않은가?
 - 설명 자리가 아닌 곳에 서술형 설명 말투가 남아 있지 않은가?
